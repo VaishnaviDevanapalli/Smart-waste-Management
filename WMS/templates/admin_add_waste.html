@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin | Add Waste</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef1f5;
+        }
+
+        .container {
+            width: 450px;
+            margin: 80px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #34495e;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2c3e50;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Add Waste (Admin)</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="area_name" placeholder="Area Name" required>
+        <input type="text" name="waste_type" placeholder="Waste Type" required>
+        <input type="number" name="quantity" placeholder="Quantity (kg)" required>
+
+        <button type="submit">Add Waste</button>
+    </form>
+
+    <a href="{% url 'admin_dashboard' %}">⬅ Back to Admin Dashboard</a>
+</div>
+
+</body>
+</html>

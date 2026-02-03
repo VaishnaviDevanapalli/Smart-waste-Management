@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Batch Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 40px;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 60%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background-color: #2980b9;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 18px;
+            background-color: #34495e;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        a:hover {
+            background-color: #2c3e50;
+        }
+    </style>
+</head>
+
+<body>
+<h1> St Peter's Engineering College </h1>
+<b> Computer Science and Engineering Department </b>
+<h2>Batch 11</h2>
+
+<table>
+    <tr>
+        <th>S.NO</th>
+        <th>Student Name</th>
+        <th>Roll Number</th>
+    </tr>
+
+    <tr>
+        <td>1</td>
+        <td>Vaishnavi</td>
+        <td>22BK1A7414</td>
+    </tr>
+
+    <tr>
+        <td>2</td>
+        <td>Shrehitha</td>
+        <td>22BK1A7418</td>
+    </tr>
+
+    <tr>
+        <td>3</td>
+        <td>Lavan</td>
+        <td>22BK1A7454</td>
+    </tr>
+</table>
+
+
+<a href="{% url 'user_dashboard' %}">⬅ Back to Dashboard</a>
+
+</body>
+</html>

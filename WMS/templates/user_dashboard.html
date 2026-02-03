@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            padding: 20px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            display: inline-block;
+            color: white;
+            font-size: 14px;
+        }
+
+        .collect-btn {
+            background-color: #27ae60;
+        }
+
+        .collect-btn:hover {
+            background-color: #219150;
+        }
+
+        .batch-btn {
+            background-color: #3498db;
+        }
+
+        .batch-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .logout-btn {
+            background-color: #e74c3c;
+        }
+
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 25px;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>User Dashboard</h2>
+
+<div class="container">
+
+    <table>
+        <tr>
+            <th>Area</th>
+            <th>Waste Type</th>
+            <th>Quantity</th>
+            <th>Action</th>
+        </tr>
+
+        {% for waste in wastes %}
+        <tr>
+            <td>{{ waste.area_name }}</td>
+            <td>{{ waste.waste_type }}</td>
+            <td>{{ waste.quantity }}</td>
+            <td>
+                <a href="{% url 'collect_waste' waste.id %}" class="btn collect-btn">
+                    Collect
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No pending waste available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="actions">
+        <a href="{% url 'batch_page' %}" class="btn batch-btn">👥 View Batch Details</a>
+        <a href="{% url 'user_logout' %}" class="btn logout-btn">Logout</a>
+    </div>
+
+</div>
+
+</body>
+</html>
